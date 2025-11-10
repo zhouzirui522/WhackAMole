@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WhackAMole</string>
+
+    <!-- 主界面 -->
+    <string name="app_banner_description">Whack a Mole Game Banner</string>
+    <string name="play_game">开始游戏</string>
+    <string name="leaderboard">排行榜</string>
+
+    <!-- 游戏界面 -->
+    <string name="time_text">时间: %d</string>
+    <string name="score_text">分数: %d</string>
+    <string name="game_title">打地鼠</string>
+
+    <!-- 玩家信息界面 -->
+    <string name="enter_name">输入姓名</string>
+    <string name="avatar_color">头像颜色</string>
+    <string name="submit">提交</string>
+    <string name="player_score">得分: %d</string>
+
+    <!-- 头像颜色选项 -->
+    <string name="color_grey">灰色</string>
+    <string name="color_blue">蓝色</string>
+    <string name="color_orange">橙色</string>
+    <string name="color_green">绿色</string>
+    <string name="color_purple">紫色</string>
+    <string name="color_pink">粉色</string>
+
+    <!-- 排行榜界面 -->
+    <string name="leaderboard_title">排行榜</string>
+
+    <!-- 默认玩家名 -->
+    <string name="default_player_name">匿名玩家</string>
+</resources>

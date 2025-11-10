@@ -34,6 +34,12 @@ public class PlayerActivity extends AppCompatActivity {
         finalScore = intent.getIntExtra("score", 0);
         tvPlayerScore.setText(String.format("得分: %d", finalScore));
 
+        // 设置默认选择灰色头像
+        RadioButton defaultRadioButton = findViewById(R.id.rb_grey);
+        if (defaultRadioButton != null) {
+            defaultRadioButton.setChecked(true);
+        }
+
         // 获取排行榜实例
         leaderboard = Leaderboard.getInstance();
     }
@@ -44,7 +50,7 @@ public class PlayerActivity extends AppCompatActivity {
             playerName = "匿名玩家";
         }
 
-        // 获取选择的头像颜色
+        // 获取选择的头像
         Drawable avatar = getSelectedAvatarDrawable();
 
         // 创建玩家对象
@@ -61,10 +67,23 @@ public class PlayerActivity extends AppCompatActivity {
 
     private Drawable getSelectedAvatarDrawable() {
         int selectedId = rgAvatar.getCheckedRadioButtonId();
-        RadioButton selectedRadioButton = findViewById(selectedId);
 
-        // 根据选择的颜色返回不同的drawable
-        // 这里暂时返回默认的地鼠图片，你可以根据颜色返回不同的头像
-        return ContextCompat.getDrawable(this, R.drawable.img_without_mole);
+        // 根据选择的RadioButton返回对应的头像
+        if (selectedId == R.id.rb_grey) {
+            return ContextCompat.getDrawable(this, R.drawable.img_grey_mole);
+        } else if (selectedId == R.id.rb_blue) {
+            return ContextCompat.getDrawable(this, R.drawable.img_blue_mole);
+        } else if (selectedId == R.id.rb_orange) {
+            return ContextCompat.getDrawable(this, R.drawable.img_orange_mole);
+        } else if (selectedId == R.id.rb_green) {
+            return ContextCompat.getDrawable(this, R.drawable.img_green_mole);
+        } else if (selectedId == R.id.rb_purple) {
+            return ContextCompat.getDrawable(this, R.drawable.img_purple_mole);
+        } else if (selectedId == R.id.rb_pink) {
+            return ContextCompat.getDrawable(this, R.drawable.img_pink_mole);
+        } else {
+            // 默认头像
+            return ContextCompat.getDrawable(this, R.drawable.img_grey_mole);
+        }
     }
 }
